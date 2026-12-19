@@ -29,4 +29,16 @@ Data mata kuliah, dosen, dan ruang adalah data fiktif/contoh. Ganti dengan data 
 - Nomor Absen: 19
 - Program Studi/Kelas: Sistem Informasi/05SISE001
 
-Tambahkan screenshot dan tautan video tutorial setelah dokumentasi dibuat.
+## Screenshot
+
+### Halaman Utama
+![Halaman utama](assets/images/dashboard.png)
+
+### Struktur Repository
+![Struktur repository](assets/images/jadwal-kuliah.png)
+
+### Struktur Repository
+![Struktur repository](assets/images/tambah-jadwal.png)
+
+### Struktur Repository
+![Struktur repository](assets/images/hp.png)
