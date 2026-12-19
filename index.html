@@ -1,0 +1,317 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIMAK - Jadwal Perkuliahan</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.4/jspdf.plugin.autotable.min.js"></script>
+</head>
+<body>
+
+<div class="app">
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-logo"><img src="assets/images/logo-simak.svg" alt="Logo SIMAK"></div>
+            <div>
+                <h2>SIMAK</h2>
+                <small>Sistem Informasi Akademik</small>
+            </div>
+        </div>
+
+        <div class="menu-label">MENU UTAMA</div>
+        <a href="#dashboard" class="menu active">▦ <span>Dashboard</span></a>
+        <a href="#jadwal" class="menu">▤ <span>Jadwal Kuliah</span></a>
+        <a href="#tambah" class="menu">＋ <span>Tambah Jadwal</span></a>
+
+<div class="sidebar-info">
+    <div class="sidebar-info-title">
+        <span class="info-dot"></span>
+        INFORMASI AKADEMIK
+    </div>
+
+    <div class="academic-card">
+        <small>TAHUN AKADEMIK</small>
+        <strong>2026 / 2027</strong>
+        <span>Semester Ganjil</span>
+    </div>
+
+    <div class="sidebar-info-row">
+        <span>Hari perkuliahan</span>
+        <strong>Senin - Sabtu</strong>
+    </div>
+
+    <div class="sidebar-info-row">
+        <span>Status akademik</span>
+        <strong class="status-active">Aktif</strong>
+    </div>
+
+    <div class="sidebar-help">
+        <strong>Butuh Informasi?</strong>
+        <p>Periksa jadwal kuliah secara berkala untuk mengetahui informasi perkuliahan terbaru.</p>
+    </div>
+</div>
+
+<div class="sidebar-bottom">
+            <div class="profile">
+                <div class="avatar">RH</div>
+                <div>
+                    <strong>RAUDATUL HASANAH</strong>
+                    <small>Admin Akademik</small>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <button class="menu-toggle" id="menuToggle">☰</button>
+            <div>
+                <span class="top-title">Sistem Informasi Akademik</span>
+                <small>Portal Jadwal Perkuliahan</small>
+            </div>
+            <div class="top-right">
+                <span class="semester-badge">● Semester Ganjil 2026/2027</span>
+                <div class="top-avatar">RH</div>
+            </div>
+        </header>
+
+        <section class="content" id="dashboard">
+            <div class="welcome">
+                <div>
+                    <p class="eyebrow">PORTAL AKADEMIK</p>
+                    <h1>Jadwal Perkuliahan</h1>
+                    <p class="subtitle">Informasi jadwal kegiatan belajar mengajar mahasiswa.</p>
+                </div>
+                <button class="btn-primary" id="downloadBtn">⬇ Download Jadwal</button>
+            </div>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-icon blue">▤</div>
+                    <div><p>Total Mata Kuliah</p><h2 id="totalMatkul">0</h2><small>Data jadwal tersedia</small></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green">▣</div>
+                    <div><p>Total Program Studi</p><h2 id="totalProdi">0</h2><small>Program studi terdaftar</small></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon orange">◷</div>
+                    <div><p>Total Kelas</p><h2 id="totalKelas">0</h2><small>Kelas perkuliahan</small></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon purple">▦</div>
+                    <div><p>Hari Perkuliahan</p><h2 id="totalHari">0</h2><small>Hari aktif kuliah</small></div>
+                </div>
+            </div>
+
+            <section class="panel" id="jadwal">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Daftar Jadwal Kuliah</h2>
+                        <p>Daftar jadwal perkuliahan semester berjalan.</p>
+                    </div>
+                    <span class="data-badge">● Data Akademik</span>
+                </div>
+
+                <div class="filters">
+                    <div class="filter-item search-box">
+                        <label for="searchInput">Cari Jadwal</label>
+                        <input type="text" id="searchInput" placeholder="Cari mata kuliah atau dosen...">
+                    </div>
+                    <div class="filter-item">
+                        <label for="prodiFilter">Program Studi</label>
+                        <select id="prodiFilter">
+                            <option value="">Semua Program Studi</option>
+                            <option value="Sistem Informasi">Sistem Informasi</option>
+                            <option value="Informatika">Informatika</option>
+                            <option value="Manajemen">Manajemen</option>
+                        </select>
+                    </div>
+                    <div class="filter-item">
+                        <label for="hariFilter">Hari</label>
+                        <select id="hariFilter">
+                            <option value="">Semua Hari</option>
+                            <option>Senin</option>
+                            <option>Selasa</option>
+                            <option>Rabu</option>
+                            <option>Kamis</option>
+                            <option>Jumat</option>
+                            <option>Sabtu</option>
+                        </select>
+                    </div>
+                    <div class="filter-item">
+                        <label for="kelasFilter">Kelas</label>
+                        <input type="text" id="kelasFilter" placeholder="Ketik kelas...">
+                    </div>
+                    <div class="filter-item">
+                        <label for="semesterFilter">Semester</label>
+                        <select id="semesterFilter">
+                            <option value="">Semua Semester</option>
+                            <option value="1">1</option><option value="2">2</option>
+                            <option value="3">3</option><option value="4">4</option>
+                            <option value="5">5</option><option value="6">6</option>
+                            <option value="7">7</option><option value="8">8</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="table-info">
+                    <span>Menampilkan jadwal perkuliahan</span>
+                    <button class="btn-reset" id="resetFilter">↻ Reset Filter</button>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>NO</th>
+                                <th>KODE</th>
+                                <th>MATA KULIAH</th>
+                                <th>DOSEN PENGAMPU</th>
+                                <th>PROGRAM STUDI</th>
+                                <th>SEMESTER</th>
+                                <th>KELAS</th>
+                                <th>SKS</th>
+                                <th>HARI</th>
+                                <th>RUANG</th>
+                                <th>WAKTU</th>
+                                <th>AKSI</th>
+                            </tr>
+                        </thead>
+                        <tbody id="jadwalTable">
+                            <tr><td colspan="12" class="empty">Memuat data jadwal...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="table-footer" id="jumlahData">Total 0 jadwal</div>
+            </section>
+
+            <div class="bottom-grid">
+                <section class="panel">
+                    <div class="panel-heading">
+                        <div><h2>Ringkasan Hari Kuliah</h2><p>Jumlah jadwal berdasarkan hari.</p></div>
+                    </div>
+                    <div id="ringkasanHari" class="day-summary"></div>
+                </section>
+
+                <section class="panel announcement">
+                    <div class="panel-heading">
+                        <div><h2>Informasi Akademik</h2><p>Pengumuman untuk mahasiswa.</p></div>
+                    </div>
+                    <div class="notice">
+                        <span class="notice-icon">i</span>
+                        <div><strong>Informasi Jadwal</strong><p>Mahasiswa diharapkan memeriksa jadwal perkuliahan sebelum mengikuti kegiatan belajar mengajar.</p></div>
+                    </div>
+                    <div class="notice">
+                        <span class="notice-icon warning">!</span>
+                        <div><strong>Perubahan Ruangan</strong><p>Perhatikan informasi ruang kelas apabila terdapat perubahan jadwal dari bagian akademik.</p></div>
+                    </div>
+                </section>
+            </div>
+
+            <section class="panel form-panel" id="tambah">
+                <div class="panel-heading">
+                    <div><h2>Tambah Jadwal Perkuliahan</h2><p>Isi formulir berikut untuk menambahkan jadwal baru.</p></div>
+                </div>
+
+                <form id="jadwalForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="kode">Kode Mata Kuliah *</label>
+                            <input type="text" id="kode" placeholder="Contoh: SI101" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="mataKuliah">Nama Mata Kuliah *</label>
+                            <input type="text" id="mataKuliah" placeholder="Nama mata kuliah" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="dosen">Dosen Pengampu *</label>
+                            <input type="text" id="dosen" placeholder="Nama dosen" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="prodi">Program Studi *</label>
+                            <select id="prodi" required>
+                                <option value="">Pilih Program Studi</option>
+                                <option>Sistem Informasi</option>
+                                <option>Informatika</option>
+                                <option>Manajemen</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="semester">Semester *</label>
+                            <select id="semester" required>
+                                <option value="">Pilih Semester</option>
+                                <option value="1">1</option><option value="2">2</option>
+                                <option value="3">3</option><option value="4">4</option>
+                                <option value="5">5</option><option value="6">6</option>
+                                <option value="7">7</option><option value="8">8</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="kelas">Kelas *</label>
+                            <input type="text" id="kelas" placeholder="Ketik kelas, contoh: A atau Reguler 1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="sks">Jumlah SKS *</label>
+                            <input type="number" id="sks" min="1" max="6" placeholder="Contoh: 3" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="hari">Hari *</label>
+                            <select id="hari" required>
+                                <option value="">Pilih Hari</option>
+                                <option>Senin</option><option>Selasa</option>
+                                <option>Rabu</option><option>Kamis</option>
+                                <option>Jumat</option><option>Sabtu</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="ruang">Ruang Kuliah *</label>
+                            <input type="text" id="ruang" placeholder="Contoh: A-201" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="jamMulai">Jam Mulai *</label>
+                            <input type="time" id="jamMulai" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="jamSelesai">Jam Selesai *</label>
+                            <input type="time" id="jamSelesai" required>
+                        </div>
+                    </div>
+                    <div class="form-group image-upload-group">
+                        <label for="gambarJadwal">Gambar Jadwal (Opsional)</label>
+                        <input type="file" id="gambarJadwal" accept="image/png,image/jpeg,image/webp">
+                        <small class="upload-hint">Format JPG, PNG, atau WEBP. Maksimal 1,5 MB.</small>
+                        <div id="previewContainer" class="image-preview-container" hidden>
+                            <img id="gambarPreview" src="assets/images/default-image.svg" alt="Preview gambar jadwal">
+                            <span>Preview gambar yang akan disimpan</span>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="reset" class="btn-light">Kosongkan</button>
+                        <button type="submit" class="btn-primary">＋ Simpan Jadwal</button>
+                    </div>
+                </form>
+            </section>
+
+            <footer>© 2026 SIMAK - Sistem Informasi Akademik. Website Informasi Jadwal Perkuliahan.</footer>
+        </section>
+    </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="modal" id="detailModal">
+    <div class="modal-content">
+        <button class="modal-close" id="closeModal">×</button>
+        <h2>Detail Jadwal Perkuliahan</h2>
+        <div id="detailContent"></div>
+    </div>
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
