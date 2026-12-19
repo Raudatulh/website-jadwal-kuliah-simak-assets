@@ -24,9 +24,9 @@ HTML5, CSS3, JavaScript, jQuery, AJAX, JSON, Local Storage.
 Data mata kuliah, dosen, dan ruang adalah data fiktif/contoh. Ganti dengan data resmi kampus sebelum penggunaan nyata. Perubahan data tersimpan pada Local Storage browser, bukan database server.
 
 ## Identitas Mahasiswa
-- Nama: [Isi nama]
-- NIM: [Isi NIM]
+- Nama: Raudhatul Hasanah
+- NIM: 241091700682
 - Nomor Absen: 19
-- Program Studi/Kelas: [Isi program studi dan kelas]
+- Program Studi/Kelas: Sistem Informasi/05SISE001
 
 Tambahkan screenshot dan tautan video tutorial setelah dokumentasi dibuat.
