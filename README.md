@@ -42,3 +42,8 @@ Data mata kuliah, dosen, dan ruang adalah data fiktif/contoh. Ganti dengan data 
 
 ### Struktur Repository
 ![Struktur repository](assets/images/hp.png)
+
+## Tautan
+
+- Website: [SIMAK Kampus](https://raudatulh.github.io/website-jadwal-kuliah-simak-assets/)
+- Repository: [GitHub](https://github.com/Raudatulh/website-jadwal-kuliah-simak-assets)
